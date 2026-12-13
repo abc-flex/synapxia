@@ -239,6 +239,44 @@
     "person-square": "Guest",
     "person-circle": "User"
   },
+  "role_icons": {
+    "person-server": "Backend",
+    "person-browser": "Frontend",
+    "person-bug": "QA",
+    "person-check": "Quality approval",
+    "person-star": "Team lead",
+    "person-up": "Technical lead",
+    "person-cube": "Architect",
+    "person-crown": "Executive",
+    "person-message": "Consultant",
+    "person-cog": "Automation",
+    "person-layers": "Platform",
+    "person-infinity": "DevOps",
+    "person-code": "Developer",
+    "person-bolt": "Data & AI",
+    "person-search": "Analyst",
+    "person-edit": "Designer",
+    "person-question": "Support",
+    "person-circle": "Generic"
+  },
+  "team_icons": {
+    "user-group": "Group",
+    "rocket-launch": "Rocket",
+    "sparkles": "Sparkles",
+    "light-bulb": "Idea",
+    "cube": "Cube",
+    "compass": "Compass",
+    "beaker": "Lab",
+    "cpu-chip": "Chip",
+    "command-line": "Terminal",
+    "server-stack": "Servers",
+    "chart-bar": "Analytics",
+    "shield-check": "Shield",
+    "academic-cap": "Learning",
+    "brain": "Brain",
+    "route": "Route",
+    "swatch": "Design"
+  },
   "privilege_modal": {
     "profile": "Profile",
     "module": "Module",
@@ -552,7 +590,8 @@
     "edit": "Edit Team",
     "delete": "Delete Team",
     "empty_message": "No Teams found",
-    "delete_confirmation": "Are you sure you want to delete this Team"
+    "delete_confirmation": "Are you sure you want to delete this Team",
+    "icon": "Icon"
   },
   "project_modal": {
     "code": "Code",

@@ -82,8 +82,8 @@ const formFields = [
     placeholder: "",
   },
   { key: "repo_url", label: "project_modal.repo_url", type: "text" as const, required: false, placeholder: "https://github.com/org/repo" },
-  { key: "start_date", label: "project_modal.start_date", type: "text" as const, required: false, placeholder: "YYYY-MM-DD" },
-  { key: "end_date", label: "project_modal.end_date", type: "text" as const, required: false, placeholder: "YYYY-MM-DD" },
+  { key: "start_date", label: "project_modal.start_date", type: "calendar" as const, withTime: false, required: false },
+  { key: "end_date", label: "project_modal.end_date", type: "calendar" as const, withTime: false, required: false },
   {
     key: "detail",
     label: "project_modal.detail",

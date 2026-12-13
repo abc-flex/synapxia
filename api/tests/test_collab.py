@@ -51,7 +51,7 @@ def test_project_detail_optional():
 def test_collab_models_match_ddl_fields():
     """Every DDL column must be present on each table model (regression guard)."""
     expected = {
-        Team: ("code", "name", "description", "lead", "chat_channel_url",
+        Team: ("code", "name", "description", "icon", "lead", "chat_channel_url",
                "kanban_board_url", "is_active", "created_at", "updated_at"),
         Role: ("code", "name", "description", "icon", "is_active",
                "created_at", "updated_at"),
@@ -83,6 +83,7 @@ def _max_len(model, field):
 def test_text_columns_are_unbounded():
     """DDL TEXT columns must not be length-capped on the API models."""
     assert _max_len(Role, "icon") is None              # roles.icon TEXT
+    assert _max_len(Team, "icon") is None              # teams.icon TEXT
     assert _max_len(Team, "chat_channel_url") is None  # teams.chat_channel_url TEXT
     assert _max_len(Team, "kanban_board_url") is None  # teams.kanban_board_url TEXT
     assert _max_len(Assignment, "observation") is None  # assignments.observation TEXT
@@ -108,3 +109,13 @@ def test_openapi_project_schema_includes_detail():
     assert "detail" in schemas["Project"]["properties"]
     assert "detail" in schemas["ProjectCreate"]["properties"]
     assert "detail" in schemas["ProjectUpdate"]["properties"]
+
+
+def test_team_icon_round_trips_and_stays_optional():
+    """`teams.icon` (the slug the Teams grid shows before the name) is accepted
+    on create and update, persists into the row, and stays optional."""
+    assert "icon" in TeamCreate.model_fields and "icon" in TeamUpdate.model_fields
+    row = Team.model_validate(TeamCreate(code="T1", name="Team", icon="rocket-launch"))
+    assert row.icon == "rocket-launch"
+    assert TeamCreate(code="T1", name="Team").icon is None
+    assert TeamUpdate(icon="compass").model_dump(exclude_unset=True) == {"icon": "compass"}

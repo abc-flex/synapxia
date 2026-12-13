@@ -48,6 +48,7 @@ class TeamBase(SQLModel):
     code: str = Field(max_length=50, primary_key=True)
     name: str = Field(max_length=100)
     description: Optional[str] = Field(default=None, max_length=500)
+    icon: Optional[str] = Field(default=None)
     lead: Optional[int] = Field(default=None, foreign_key="users.id")
     chat_channel_url: Optional[str] = Field(default=None)
     kanban_board_url: Optional[str] = Field(default=None)
@@ -65,6 +66,8 @@ class TeamCreate(SQLModel):
     name: str = Field(max_length=100, description="Team name")
     description: Optional[str] = Field(
         default=None, max_length=500, description="Team description")
+    icon: Optional[str] = Field(
+        default=None, description="Icon slug (an SVG in ui/src/images/icons)")
     lead: Optional[int] = Field(default=None, description="Team leader ID")
     chat_channel_url: Optional[str] = Field(
         default=None, description="Chat channel URL")
@@ -79,6 +82,8 @@ class TeamUpdate(SQLModel):
         default=None, max_length=100, description="Team name")
     description: Optional[str] = Field(
         default=None, max_length=500, description="Team description")
+    icon: Optional[str] = Field(
+        default=None, description="Icon slug (an SVG in ui/src/images/icons)")
     lead: Optional[int] = Field(default=None, description="Team leader ID")
     chat_channel_url: Optional[str] = Field(
         default=None, description="Chat channel URL")

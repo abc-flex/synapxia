@@ -11,6 +11,7 @@ interface Props {
   i18Item: string;
   mdItem?: string | null;
   showAddButton?: boolean;
+  showReset?: boolean;
   hasData: boolean;
   masterPage?: string | null;
   filters?: FilterConfig[];
@@ -20,6 +21,7 @@ const {
   i18Item,
   mdItem = null,
   showAddButton = true,
+  showReset = true,
   hasData,
   masterPage = null,
   filters = [],
@@ -85,7 +87,7 @@ const filterCount = filters.filter((f) => f.key && !f.headerColumn).length;
       </button>
     )}
     <DataTableFilters tableId={tableId} hasData={hasData} filters={filters} />
-    {hasData && filters.some((f) => f.key) && (
+    {showReset && hasData && filters.some((f) => f.key) && (
       <button
         id={`${tableId}-reset`}
         type="button"

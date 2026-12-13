@@ -61,11 +61,12 @@ try {
 
 
 const columns = [
-  { key: "id", label: "assignment_modal.id", visible: true },
+  { key: "id", label: "assignment_modal.id", visible: false },
+  // The team is already chosen in the header filter, so it is not repeated as
+  // a column; `team` stays (hidden) because the filter reads it.
   { key: "team", label: "assignment_modal.team", visible: false },
-  { key: "team_name", label: "assignment_modal.team", as: "title", subtitleKey: "user_name", subtitleFormat: "text" },
   { key: "user_id", label: "assignment_modal.user_id", visible: false },
-  { key: "user_name", label: "assignment_modal.user_id", visible: false },
+  { key: "user_name", label: "assignment_modal.user_id", as: "title" },
   { key: "role", label: "assignment_modal.role", visible: false },
   { key: "role_name", label: "assignment_modal.role"},
   { key: "valid_from", label: "assignment_modal.valid_from", as: "date" },
@@ -75,7 +76,6 @@ const columns = [
 const data = assignments.map((item) => ({
   id: item.id,
   team: item.team,
-  team_name: teams.find((t) => String(t.value) === String(item.team))?.label || item.team,
   user_id: item.user_id,
   user_name: users.find((u) => String(u.value) === String(item.user_id))?.label || item.user_id,
   role: item.role,
@@ -92,6 +92,11 @@ const formFields = [
   { key: "valid_from", label: "assignment_modal.valid_from", type: "calendar" as const, withTime: false, required: false },
   { key: "valid_to", label: "assignment_modal.valid_to", type: "calendar" as const, withTime: false, required: false }
 ];
+// A new assignment always belongs to the team selected in the header filter:
+// the create form shows it locked (the submit handler reads the filter, since a
+// disabled select is not submitted). Editing may still move the person to
+// another team.
+const createFields = formFields.map((f) => (f.key === "team" ? { ...f, disabled: true } : f));
 const fieldKeys = formFields.map((f) => f.key);
 ---
 
@@ -113,7 +118,7 @@ const fieldKeys = formFields.map((f) => f.key);
       mode="create"
       modalId="assignment-create-modal"
       entityName="Assignment"
-      fields={formFields}
+      fields={createFields}
       showTrigger={false}
     />
     <CrudModal
@@ -159,9 +164,13 @@ const fieldKeys = formFields.map((f) => f.key);
         const { mode, data } = e.detail;
         try {
           if (mode === "create") {
+            const headerTeam =
+              document.querySelector<HTMLSelectElement>('select[data-column-key="team"]')?.value ||
+              new URLSearchParams(window.location.search).get("team") ||
+              "";
             await createAssignment({
               id: data.id,
-              team: data.team || undefined,
+              team: headerTeam || undefined,
               user_id: data.user_id,
               role: data.role,
               observation: data.observation || undefined,
@@ -209,6 +218,8 @@ const fieldKeys = formFields.map((f) => f.key);
           filterOptions={teams}
           masterPage="/collab/teams"
           mdItem="team"
+          showReset={false}
+          filterNoAll
         />
       </div>
     </div>

@@ -2,19 +2,19 @@
 -- ********** Table Roles ***********
 -- **********************************
 
-INSERT INTO roles (code, name, description) VALUES
-    ('BACK',      'Backend Developer',        'Responsible for server-side development, APIs, data access and integration with external services, ensuring performance, security and scalability.'),
-    ('FRONT',     'Frontend Developer',       'Responsible for user interface implementation, client-side logic and interaction patterns, ensuring usability, accessibility and a consistent user experience.'),
-    ('QA',        'QA Engineer',              'Responsible for designing and executing tests, validating quality criteria and helping prevent defects through automated and manual testing practices.'),
-    ('TM',        'Team Manager',             'Responsible for leading a delivery squad, coordinating its members, removing blockers and ensuring the team meets its objectives and commitments.'),
-    ('TL', 'Technical Lead',           'Responsible for the technical direction across squads, defining reference architecture, standards and best practices, and mentoring developers.'),
-    ('ARCH',      'Solution Architect',       'Responsible for designing solution and software architecture, ensuring technical coherence, scalability and alignment with enterprise standards.'),
-    ('CTO',       'Chief Technology Officer', 'Responsible for the overall technology strategy and vision, leading innovation and aligning technical capabilities with business goals.'),
-    ('CONS',      'Consultant',               'Specialized advisor who provides guidance, best practices and expertise to support the adoption of GenAI tools and methodologies.'),
-    ('AUTO',      'Automation Engineer',      'Responsible for designing and implementing automation solutions for testing, deployment and operational workflows.'),
-    ('QAM',       'QA Manager',               'Responsible for leading the quality assurance practice, defining the testing strategy and overseeing quality across teams and deliverables.'),
-    ('PLAT',      'Platform Engineer',        'Responsible for building and maintaining the internal platforms, tooling and infrastructure that enable development teams.'),
-    ('DEVOPS',    'DevOps Engineer',          'Responsible for CI/CD pipelines, infrastructure automation and operational reliability, bridging development and operations.')
+INSERT INTO roles (code, name, description, icon) VALUES
+    ('BACK',      'Backend Developer',        'Responsible for server-side development, APIs, data access and integration with external services, ensuring performance, security and scalability.', 'person-server'),
+    ('FRONT',     'Frontend Developer',       'Responsible for user interface implementation, client-side logic and interaction patterns, ensuring usability, accessibility and a consistent user experience.', 'person-browser'),
+    ('QA',        'QA Engineer',              'Responsible for designing and executing tests, validating quality criteria and helping prevent defects through automated and manual testing practices.', 'person-bug'),
+    ('TM',        'Team Manager',             'Responsible for leading a delivery squad, coordinating its members, removing blockers and ensuring the team meets its objectives and commitments.', 'person-star'),
+    ('TL', 'Technical Lead',           'Responsible for the technical direction across squads, defining reference architecture, standards and best practices, and mentoring developers.', 'person-up'),
+    ('ARCH',      'Solution Architect',       'Responsible for designing solution and software architecture, ensuring technical coherence, scalability and alignment with enterprise standards.', 'person-cube'),
+    ('CTO',       'Chief Technology Officer', 'Responsible for the overall technology strategy and vision, leading innovation and aligning technical capabilities with business goals.', 'person-crown'),
+    ('CONS',      'Consultant',               'Specialized advisor who provides guidance, best practices and expertise to support the adoption of GenAI tools and methodologies.', 'person-message'),
+    ('AUTO',      'Automation Engineer',      'Responsible for designing and implementing automation solutions for testing, deployment and operational workflows.', 'person-cog'),
+    ('QAM',       'QA Manager',               'Responsible for leading the quality assurance practice, defining the testing strategy and overseeing quality across teams and deliverables.', 'person-check'),
+    ('PLAT',      'Platform Engineer',        'Responsible for building and maintaining the internal platforms, tooling and infrastructure that enable development teams.', 'person-layers'),
+    ('DEVOPS',    'DevOps Engineer',          'Responsible for CI/CD pipelines, infrastructure automation and operational reliability, bridging development and operations.', 'person-infinity')
 ON CONFLICT (code) DO NOTHING;
 
 -- **********************************
@@ -22,13 +22,13 @@ ON CONFLICT (code) DO NOTHING;
 -- **********************************
 -- Codenames anonymized (HADES/SKYNET/KEPLER/PIXEL/ROCKET → ALPHA..ECHO).
 
-INSERT INTO teams (code, name, description)
+INSERT INTO teams (code, name, description, icon)
 VALUES
-    ('ALPHA',   'Team Alpha',   'Cross-functional development squad covering backend, frontend and QA, responsible for delivering and evolving its assigned products.'),
-    ('BRAVO',   'Team Bravo',   'Cross-functional development squad covering backend, frontend and QA, responsible for delivering and evolving its assigned products.'),
-    ('CHARLIE', 'Team Charlie', 'Cross-functional development squad covering backend, frontend and QA, responsible for delivering and evolving its assigned products.'),
-    ('DELTA',   'Team Delta',   'Cross-functional development squad covering backend, frontend and QA, responsible for delivering and evolving its assigned products.'),
-    ('ECHO',    'Team Echo',    'Cross-functional development squad covering backend, frontend and QA, responsible for delivering and evolving its assigned products.');
+    ('ALPHA',   'Team Alpha',   'Cross-functional development squad covering backend, frontend and QA, responsible for delivering and evolving its assigned products.', 'rocket-launch'),
+    ('BRAVO',   'Team Bravo',   'Cross-functional development squad covering backend, frontend and QA, responsible for delivering and evolving its assigned products.', 'sparkles'),
+    ('CHARLIE', 'Team Charlie', 'Cross-functional development squad covering backend, frontend and QA, responsible for delivering and evolving its assigned products.', 'light-bulb'),
+    ('DELTA',   'Team Delta',   'Cross-functional development squad covering backend, frontend and QA, responsible for delivering and evolving its assigned products.', 'cube'),
+    ('ECHO',    'Team Echo',    'Cross-functional development squad covering backend, frontend and QA, responsible for delivering and evolving its assigned products.', 'compass');
 
 -- **********************************
 -- ********** Table Users ***********

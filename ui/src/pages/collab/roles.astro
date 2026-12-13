@@ -5,6 +5,7 @@ import DataTable from "../../components/table/DataTable.astro";
 import CrudModal from "../../components/forms/CrudModal.astro";
 import Toast from "../../components/Toast.astro";
 import { getRoles } from "@/lib/roles";
+import { ROLE_ICON_OPTIONS } from "@/lib/profileIcons";
 
 // Fetch roles from API
 let roles: any[] = [];
@@ -22,8 +23,7 @@ try {
 
 const columns = [
   { key: "code", label: "role_modal.code", visible: false },
-  { key: "name", label: "role_modal.name", as: "title", subtitleKey: "code", subtitleFormat: "text" },
-  { key: "icon", label: "role_modal.icon" },
+  { key: "name", label: "role_modal.name", as: "title", subtitleKey: "code", subtitleFormat: "text", iconKey: "icon" },
 ];
 const data = roles.map((item) => ({
   id: item.code,
@@ -38,7 +38,13 @@ const data = roles.map((item) => ({
 const tableFields = [
   { key: "code", label: "role_modal.code", pk: true, required: true, placeholder: "e.g. ADMIN" },
   { key: "name", label: "role_modal.name", required: true, placeholder: "e.g. Administration" },
-  { key: "icon", label: "role_modal.icon", placeholder: "Heroicon path" },
+  {
+    key: "icon",
+    label: "role_modal.icon",
+    type: "icon" as const,
+    iconOptions: ROLE_ICON_OPTIONS,
+    defaultValue: "person-circle",
+  },
   {
     key: "description",
     label: "role_modal.description",
@@ -161,6 +167,8 @@ const fieldKeys = tableFields.map((f) => f.key);
           data={data}
           tableId="roles"
           i18Item="role"
+          detailPage="/collab/role_assignments"
+          mdItem="assignment"
         />
         <!-- ====== Table End -->
       </div>

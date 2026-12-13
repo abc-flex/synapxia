@@ -142,12 +142,14 @@ const assignmentOptions = assignments
   }));
 
 const columns = [
-  { key: "user_name", label: "metric_modal.assignment", as: "title", titleSecondaryKey: "role_team", subtitleKey: "dimension", subtitleFormat: "text" },
+  // The dimension is already chosen in the header filter, so it is not repeated
+  // under the user; `dimension` stays (hidden) because the filter reads it.
+  { key: "user_name", label: "metric_modal.assignment", as: "title", titleSecondaryKey: "role_team" },
   { key: "assignment", label: "metric_modal.assignment", visible: false },
   { key: "role_team", label: "metric_modal.assignment", visible: false },
   { key: "dimension", label: "metric_modal.dimension", visible: false },
-  { key: "value", label: "metric_modal.value", visible: true },
   { key: "measured_at", label: "metric_modal.measured_at", as: "date" },
+  { key: "value", label: "metric_modal.value", visible: true },
 ];
 const data = metrics
   .map((item) => {
@@ -183,6 +185,10 @@ const tableFields = [
   { key: "observation", label: "metric_modal.observation", type: "textarea" as const, placeholder: "Optional observation" },
   { key: "measured_at", label: "metric_modal.measured_at", type: "calendar" as const, withTime: true },
 ];
+// A new metric always belongs to the dimension selected in the header filter:
+// the create form shows it locked (the submit handler reads the filter, since a
+// disabled select is not submitted). In edit it is already locked (part of the key).
+const createFields = tableFields.map((f) => (f.key === "dimension" ? { ...f, disabled: true } : f));
 const fieldKeys = ["id", ...tableFields.map((f) => f.key)];
 ---
 
@@ -207,7 +213,7 @@ const fieldKeys = ["id", ...tableFields.map((f) => f.key)];
       mode="create"
       modalId="metric-create-modal"
       entityName="Metric"
-      fields={tableFields}
+      fields={createFields}
       showTrigger={false}
     />
     <CrudModal
@@ -323,8 +329,12 @@ const fieldKeys = ["id", ...tableFields.map((f) => f.key)];
 
         try {
           if (mode === "create") {
+            const headerDimension =
+              document.querySelector<HTMLSelectElement>('select[data-column-key="dimension"]')?.value ||
+              new URLSearchParams(window.location.search).get("dimension") ||
+              "";
             await createMetric({
-              dimension: data.dimension,
+              dimension: headerDimension,
               assignment: parseInt(data.assignment, 10),
               value: data.value,
               observation: data.observation || undefined,
@@ -366,6 +376,8 @@ const fieldKeys = ["id", ...tableFields.map((f) => f.key)];
           filterOptions={dimensions}
           masterPage="/collab/dimensions"
           mdItem="dimension"
+          showReset={false}
+          filterNoAll
         />
         <!-- ====== Table End -->
       </div>

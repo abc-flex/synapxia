@@ -239,6 +239,44 @@
     "person-square": "Invitado",
     "person-circle": "Usuario"
   },
+  "role_icons": {
+    "person-server": "Backend",
+    "person-browser": "Frontend",
+    "person-bug": "QA",
+    "person-check": "Aprobación de calidad",
+    "person-star": "Líder de equipo",
+    "person-up": "Líder técnico",
+    "person-cube": "Arquitecto",
+    "person-crown": "Directivo",
+    "person-message": "Consultor",
+    "person-cog": "Automatización",
+    "person-layers": "Plataforma",
+    "person-infinity": "DevOps",
+    "person-code": "Desarrollador",
+    "person-bolt": "Datos e IA",
+    "person-search": "Analista",
+    "person-edit": "Diseñador",
+    "person-question": "Soporte",
+    "person-circle": "Genérico"
+  },
+  "team_icons": {
+    "user-group": "Grupo",
+    "rocket-launch": "Cohete",
+    "sparkles": "Destellos",
+    "light-bulb": "Idea",
+    "cube": "Cubo",
+    "compass": "Brújula",
+    "beaker": "Laboratorio",
+    "cpu-chip": "Chip",
+    "command-line": "Terminal",
+    "server-stack": "Servidores",
+    "chart-bar": "Analítica",
+    "shield-check": "Escudo",
+    "academic-cap": "Aprendizaje",
+    "brain": "Cerebro",
+    "route": "Ruta",
+    "swatch": "Diseño"
+  },
   "privilege_modal": {
     "profile": "Perfil",
     "module": "Módulo",
@@ -552,7 +590,8 @@
     "edit": "Editar Equipo",
     "delete": "Eliminar Equipo",
     "empty_message": "No se encontraron Equipos",
-    "delete_confirmation": "¿Está seguro de que desea eliminar este Equipo?"
+    "delete_confirmation": "¿Está seguro de que desea eliminar este Equipo?",
+    "icon": "Ícono"
   },
   "project_modal": {
     "code": "Código",

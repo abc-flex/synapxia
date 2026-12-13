@@ -77,6 +77,9 @@ export interface FilterConfig {
   key: string | null;
   options: FilterOption[];
   defaultValue: string;
+  /** Omit the empty "all" option: the select always holds one value (a
+   * master-detail page filtered by its master). */
+  noAllOption?: boolean;
   /** i18n key for the empty "all" option; falls back to `${key}_modal.filter_title`. */
   allLabel?: string | null;
   /**

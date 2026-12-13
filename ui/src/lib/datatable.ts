@@ -9,6 +9,7 @@ export interface FilterSlotInput {
   options?: FilterOption[];
   defaultValue?: string;
   allLabel?: string | null;
+  noAllOption?: boolean;
   /** Display-column key whose <th> hosts this filter (omits it from the toolbar). */
   headerColumn?: string | null;
   /** Render the toolbar control as a toggle switch instead of a <select>. */
@@ -31,6 +32,7 @@ export function buildFilterConfigs(
     options: s.options ?? [],
     defaultValue: s.defaultValue ?? "",
     allLabel: s.allLabel ?? null,
+    noAllOption: s.noAllOption ?? false,
     headerColumn: s.headerColumn ?? null,
     asToggle: s.asToggle ?? false,
   }));

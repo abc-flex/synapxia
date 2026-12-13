@@ -135,13 +135,37 @@ export function buildSidebarLayout(modules: NavModule[], options: NavOption[]): 
  * Whether a menu option points at the page being shown. The paths must match
  * and every query parameter the option carries must have the same value in
  * the current URL: `/lib/explore?code=PROMPTS` is active only for that code,
- * while `/admin/privileges` stays active on `/admin/privileges?profile=X`.
+ * while `/admin/profiles` stays active on `/admin/profiles?x=1`. A detail page
+ * listed in DETAIL_PAGE_MASTERS keeps its master option active.
  */
 export function isOptionActive(optionPath: string | null | undefined, pathname: string, search = ""): boolean {
   if (!optionPath) return false;
+  if (matchesOption(optionPath, pathname, search)) return true;
+  // A detail page of a master-detail pair keeps its master's option lit.
+  const master = DETAIL_PAGE_MASTERS[trimPath(pathname)];
+  return master ? matchesOption(optionPath, master, "") : false;
+}
+
+/**
+ * Detail pages that have no menu option of their own, mapped to the master
+ * page whose option must stay highlighted while the detail is shown (e.g.
+ * `/admin/privileges?profile=X` is reached from Profiles). Add any new
+ * master-detail screen here.
+ */
+const DETAIL_PAGE_MASTERS: Record<string, string> = {
+  "/admin/privileges": "/admin/profiles",
+  "/admin/list_items": "/admin/lists",
+  "/taxo/specifications": "/taxo/categories",
+  "/collab/assignments": "/collab/teams",
+  "/collab/metrics": "/collab/dimensions",
+  "/collab/role_assignments": "/collab/roles",
+};
+
+const trimPath = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
+
+function matchesOption(optionPath: string, pathname: string, search: string): boolean {
   const [path, query = ""] = optionPath.split("?");
-  const trim = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
-  if (trim(path) !== trim(pathname)) return false;
+  if (trimPath(path) !== trimPath(pathname)) return false;
   const current = new URLSearchParams(search);
   for (const [key, value] of new URLSearchParams(query)) {
     if (current.get(key) !== value) return false;

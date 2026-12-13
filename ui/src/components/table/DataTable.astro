@@ -22,10 +22,13 @@ const {
   tableId = "datatable",
   i18Item = "i18item",
   showAddButton = true,
+  showReset = true,
   columnFilter = null,
   filterOptions = [],
   // Default selected value for the first filter (applied on page load).
   filterDefaultValue = "",
+  // First filter without the "all" option (master-detail pages: always one master).
+  filterNoAll = false,
   // Optional second filter — backward-compat: when null, behaves like before.
   columnFilter2 = null,
   filterOptions2 = [],
@@ -86,9 +89,12 @@ const {
   tableId?: string;
   i18Item?: string;
   showAddButton?: boolean;
+  /** Hide the toolbar's "Reset filters" button (e.g. a detail page whose filter is its master). */
+  showReset?: boolean;
   columnFilter?: string | null;
   filterOptions?: FilterOption[];
   filterDefaultValue?: string;
+  filterNoAll?: boolean;
   columnFilter2?: string | null;
   filterOptions2?: FilterOption[];
   filterDefaultValue2?: string;
@@ -135,7 +141,7 @@ const hasData = data.length > 0;
 // (DataTableFilters) and the column headers (DataTableHead). Slots with a
 // `headerColumn` render as a funnel in that column's <th>; others in the toolbar.
 const filterConfigs = buildFilterConfigs(tableId, [
-  { key: columnFilter, options: filterOptions, defaultValue: filterDefaultValue, headerColumn: filterHeaderColumn, asToggle: filterAsToggle },
+  { key: columnFilter, options: filterOptions, defaultValue: filterDefaultValue, noAllOption: filterNoAll, headerColumn: filterHeaderColumn, asToggle: filterAsToggle },
   { key: columnFilter2, options: filterOptions2, defaultValue: filterDefaultValue2, allLabel: filter2AllLabel, headerColumn: filter2HeaderColumn, asToggle: filter2AsToggle },
   { key: columnFilter3, options: filterOptions3, defaultValue: filterDefaultValue3, allLabel: filter3AllLabel, headerColumn: filter3HeaderColumn, asToggle: filter3AsToggle },
   { key: columnFilter4, options: filterOptions4, defaultValue: filterDefaultValue4, allLabel: filter4AllLabel, headerColumn: filter4HeaderColumn, asToggle: filter4AsToggle },
@@ -150,6 +156,7 @@ const filterConfigs = buildFilterConfigs(tableId, [
     i18Item={i18Item}
     mdItem={mdItem}
     showAddButton={showAddButton}
+    showReset={showReset}
     hasData={hasData}
     masterPage={masterPage}
     filters={filterConfigs}

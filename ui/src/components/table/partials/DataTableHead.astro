@@ -38,7 +38,7 @@ const headerFilterFor = (key: string): FilterConfig | undefined =>
                     data-column-key={hf.key}
                     class="w-full rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-normal normal-case text-gray-800 focus:border-indigo-500 focus:ring-indigo-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:focus:border-indigo-400"
                   >
-                    <option value="" data-i18n={hf.allLabel || `${hf.key}_modal.filter_title`}></option>
+                    {!hf.noAllOption && <option value="" data-i18n={hf.allLabel || `${hf.key}_modal.filter_title`}></option>}
                     {hf.options.map((opt) => (
                       <option value={opt.value || opt.code} data-i18n={opt.i18n}
                         data-list-labels={opt.i18n ? undefined : listLabelsAttr(opt.labels)}

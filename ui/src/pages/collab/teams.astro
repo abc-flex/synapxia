@@ -6,6 +6,7 @@ import CrudModal from "../../components/forms/CrudModal.astro";
 import Toast from "../../components/Toast.astro";
 import { getTeams } from "@/lib/teams";
 import { getUsersSelect } from "@/lib/users";
+import { TEAM_ICON_OPTIONS } from "@/lib/profileIcons";
 
 // Fetch teams from API
 let teams: any[] = [];
@@ -35,13 +36,14 @@ try {
 
 const columns = [
   { key: "code", label: "team_modal.code", visible: false },
-  { key: "name", label: "team_modal.name", as: "title", subtitleKey: "code", subtitleFormat: "text" },
+  { key: "name", label: "team_modal.name", as: "title", subtitleKey: "code", subtitleFormat: "text", iconKey: "icon" },
   { key: "lead_name", label: "team_modal.lead", visible: true },
 ];
 const data = teams.map((item) => ({
   id: item.code,
   code: item.code,
   name: item.name,
+  icon: item.icon,
   lead: item.lead,
   lead_name: users.find((u) => String(u.value) === String(item.lead))?.label || item.lead,
   description: item.description,
@@ -62,6 +64,13 @@ const formFields = [
   },
   { key: "chat_channel_url", label: "team_modal.chat_channel_url", type: "text", required: false },
   { key: "kanban_board_url", label: "team_modal.kanban_board_url", type: "text", required: false },
+  {
+    key: "icon",
+    label: "team_modal.icon",
+    type: "icon" as const,
+    iconOptions: TEAM_ICON_OPTIONS,
+    defaultValue: "user-group",
+  },
 ];
 const fieldKeys = formFields.map((f) => f.key);
 ---
@@ -132,6 +141,7 @@ const fieldKeys = formFields.map((f) => f.key);
             await createTeam({
               code: data.code,
               name: data.name,
+              icon: data.icon || undefined,
               lead: data.lead || undefined,
               description: data.description || undefined,
               chat_channel_url: data.chat_channel_url || undefined,
@@ -142,6 +152,7 @@ const fieldKeys = formFields.map((f) => f.key);
           } else if (mode === "edit") {
             await updateTeam(data.id, {
               name: data.name,
+              icon: data.icon || undefined,
               lead: data.lead || undefined,
               description: data.description || undefined,
               chat_channel_url: data.chat_channel_url || undefined,

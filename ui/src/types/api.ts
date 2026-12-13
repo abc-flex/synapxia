@@ -601,6 +601,7 @@ export interface Team {
   code: string;
   name: string;
   description?: string;
+  icon?: string;
   lead?: number;
   chat_channel_url?: string;
   kanban_board_url?: string;
@@ -613,6 +614,7 @@ export interface TeamCreate {
   code: string;
   name: string;
   description?: string;
+  icon?: string;
   lead?: number;
   chat_channel_url?: string;
   kanban_board_url?: string;
@@ -622,6 +624,7 @@ export interface TeamCreate {
 export interface TeamUpdate {
   name?: string;
   description?: string;
+  icon?: string;
   lead?: number;
   chat_channel_url?: string;
   kanban_board_url?: string;

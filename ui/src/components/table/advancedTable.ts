@@ -263,8 +263,21 @@ export function initAdvancedTable(
         // 🔹 Obtener valor inicial desde URL; si no, usar el valor por defecto
         const urlParams = new URLSearchParams(window.location.search);
         const filterParam = columnFilter ? urlParams.get(columnFilter) : null;
-        const initialValue = filterParam ?? filterDefaultValue;
+        let initialValue = filterParam ?? filterDefaultValue;
         setSlotValue(filterSelect, initialValue);
+
+        // A select without the "all" option (DataTable `filterNoAll`, master-detail
+        // pages) must always hold a master: with no or an unknown value, take the
+        // first one and write it to the URL so the create form and reloads see it.
+        if (
+            filterSelect instanceof HTMLSelectElement &&
+            filterSelect.selectedIndex < 0 &&
+            filterSelect.options.length > 0
+        ) {
+            filterSelect.selectedIndex = 0;
+            initialValue = filterSelect.value;
+            syncFilterParam(columnFilter, initialValue);
+        }
 
         bindFilterControl(filterSelect, columnFilter);
 

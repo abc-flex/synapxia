@@ -109,6 +109,14 @@ def seed_core_lists(session):
     mk_list(session, "RELATION_TYPE", [("USED_BY", "Used By"), ("CONTAINS", "Contains")])
 
 
+def mk_translation(session, key, field, lang, value, entity="CRITERIA", active=True):
+    """A row of the shared translations store (specs/011)."""
+    from app.internal.translations import Translation
+    session.add(Translation(entity=entity, entity_key=key, field=field, lang=lang,
+                            value=value, is_active=active))
+    session.commit()
+
+
 def mk_criteria(session, code, name=None, list_code=None, active=True):
     row = Criteria(code=code, name=name or code, list=list_code or code,
                    is_active=active)

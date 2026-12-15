@@ -5,7 +5,8 @@ criterion the initiative already has an answer for (so a deactivated question
 never silently rewrites a past diagnosis) — with the proposer's and reviewer's
 answers resolved to labels of that criterion's own scale (``criterias.list`` →
 ``list_items``) in the requested language, falling back to English and then to
-the raw value. Three queries regardless of criterion count (no N+1).
+the raw value. Three queries regardless of criterion count (no N+1), plus one for the criteria's
+translated names and descriptions (specs/011).
 """
 from typing import Dict, Optional, Tuple
 
@@ -17,6 +18,7 @@ from .models import (
     ScaleOption,
 )
 from ...admin.internal.models import ListItem
+from .criteria_translations import criteria_texts, localized
 
 DEFAULT_LANG = "en"
 
@@ -39,6 +41,7 @@ def get_diagnostics(session: Session, initiative: Initiative, lang: str) -> Diag
         )).order_by(Criteria.created_at, Criteria.code)
     ).all()
 
+    texts = criteria_texts(session, [c.code for c in criteria_rows])
     lists = {c.list for c in criteria_rows if c.list}
     # Every language, so each answer also carries all of its labels.
     by_value: Dict[Tuple[str, str], Dict[str, str]] = {}
@@ -63,6 +66,7 @@ def get_diagnostics(session: Session, initiative: Initiative, lang: str) -> Diag
     items = []
     for c in criteria_rows:
         d = diags.get(c.code)
+        names, descriptions = localized(c, texts)
         items.append(DiagnosticRow(
             criteria=c.code,
             name=c.name,
@@ -76,6 +80,8 @@ def get_diagnostics(session: Session, initiative: Initiative, lang: str) -> Diag
             reviewer_label=label(c.list, d.reviewer_score) if d else None,
             reviewer_labels=labels_of(c.list, d.reviewer_score) if d else None,
             rationale=d.rationale if d else None,
+            names=names,
+            descriptions=descriptions,
         ))
 
     creator = [r.creator_score for r in items if r.creator_score is not None]
@@ -94,12 +100,14 @@ def get_diagnostics(session: Session, initiative: Initiative, lang: str) -> Diag
 def diagnosis_form(session: Session, lang: str) -> DiagnosisForm:
     """The empty questionnaire for the Propose / Diagnose / Modify pages: every
     active criterion (no answers) plus each criterion scale's options as
-    {value, label} in `lang` (fallback `en`). Two queries. Backs users who hold
+    {value, label} in `lang` (fallback `en`). Three queries (the third: the
+    criteria's translated names and descriptions). Backs users who hold
     INITS/EXPLORE but not INITS/CRITERIAS (specs/005-explore-initiatives)."""
     criteria_rows = session.exec(
         select(Criteria).where(Criteria.is_active == True)  # noqa: E712
         .order_by(Criteria.created_at, Criteria.code)
     ).all()
+    texts = criteria_texts(session, [c.code for c in criteria_rows])
     lists = {c.list or c.code for c in criteria_rows}
     by_list: Dict[str, Dict[str, Tuple[int, str, int]]] = {}
     all_labels: Dict[Tuple[str, str], Dict[str, str]] = {}
@@ -123,11 +131,12 @@ def diagnosis_form(session: Session, lang: str) -> DiagnosisForm:
                for v, lbl, _ in sorted(opts.values(), key=lambda o: (o[2], o[0]))]
         for code, opts in by_list.items()
     }
-    items = [
-        DiagnosticRow(
+    items = []
+    for c in criteria_rows:
+        names, descriptions = localized(c, texts)
+        items.append(DiagnosticRow(
             criteria=c.code, name=c.name, description=c.description,
             list=c.list or c.code, is_active_criteria=True,
-        )
-        for c in criteria_rows
-    ]
+            names=names, descriptions=descriptions,
+        ))
     return DiagnosisForm(items=items, scales=scales)

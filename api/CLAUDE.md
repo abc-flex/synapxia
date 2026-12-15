@@ -328,6 +328,29 @@ as before — **no per-endpoint code changes**:
   happens after serialization), so `/docs` shows the un-enveloped shape. Functional, but
   documenting the envelope per-route is a follow-up.
 
+### Translations of configuration texts (`app/internal/translations.py`, specs/011)
+Configuration texts an administrator defines and everyone reads (criteria first) are
+translated through **one shared table, `translations`** (entity, entity_key, field,
+lang, value). The record's own columns hold the default language (`en`) and are the
+fallback; the table holds the other languages. User-written content (assets,
+initiatives, processes, comments) and proper names are **not** translated here.
+
+To make an entity translatable (reference: `inits/internal/criteria_translations.py`):
+1. `register_entity(ENTITY, Model, fields={"name": 100, ...})` in the owning domain's
+   `internal/` (never in `app/internal`, which must not import domains).
+2. Reads: one `texts_for(session, ENTITY, keys)` per response, then `with_defaults(...)`
+   → additive `names` / `descriptions` dicts (every language, default included). Keep
+   `name` / `description` as the default text; do not localize them by `lang`.
+3. Writes: accept optional `names` / `descriptions` (non-default languages only) and
+   call `apply_texts(...)` **before** the single commit; map `ValueError` → rollback + 400.
+   A blank text clears a translation (logical delete); a language left out is untouched.
+4. UI: render with `labelIn(row.names, currentLang(), row.name)` under the island's
+   `langTick`; in a `DataTable`, a `{lang: text}` row field + the column's `labelsKey`.
+5. Administration: edit the texts like list values — one block per record, one row per
+   language — through a full-set matrix endpoint (reference: `inits/internal/criteria_matrix.py`
+   + `ui/src/components/svelte/CriteriaMatrix.svelte`). Never "Name (Spanish)"-style fields.
+Offered languages: `OFFERED_LANGS` here mirrors `ui/src/data/languages.json` — edit both.
+
 ### Health endpoint
 `app/admin/routes/health.py` opens a `psycopg2.connect(DATABASE_URL)` and runs
 `SELECT 1`. Returns `{status: "healthy", database: "connected"}` or HTTP 503 with the

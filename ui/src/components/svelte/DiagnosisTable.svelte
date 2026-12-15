@@ -159,6 +159,16 @@
     void langTick;
     return labels ? labelIn(labels, currentLang(), fallback ?? "") : fallback ?? null;
   };
+  // Criterion name and description in the viewer's language, falling back to
+  // the default text (shared translations store, specs/011).
+  const rowName = (row: DiagnosticRow): string => {
+    void langTick;
+    return labelIn(row.names ?? undefined, currentLang(), row.name);
+  };
+  const rowDescription = (row: DiagnosticRow): string => {
+    void langTick;
+    return labelIn(row.descriptions ?? undefined, currentLang(), row.description ?? "");
+  };
   const creatorScore = (row: DiagnosticRow) => (editsCreator ? creator[row.criteria]?.score ?? null : row.creator_score ?? null);
   const creatorLabel = (row: DiagnosticRow) =>
     editsCreator ? labelFor(row, creator[row.criteria]?.score) : savedLabel(row.creator_labels, row.creator_label);
@@ -237,7 +247,7 @@
   <select
     class={selectClass(row.criteria)}
     aria-invalid={invalid.has(row.criteria) ? "true" : "false"}
-    aria-label={row.name}
+    aria-label={rowName(row)}
     value={value == null ? "" : String(value)}
     onchange={(e) => onpick((e.currentTarget as HTMLSelectElement).value)}
   >
@@ -286,13 +296,13 @@
           <tr class="border-b border-gray-100 align-top last:border-0 dark:border-gray-800/60">
             <td class="px-3 py-3">
               <div class="flex flex-wrap items-baseline gap-2">
-                <span class="font-semibold text-gray-800 dark:text-gray-200">{row.name}</span>
+                <span class="font-semibold text-gray-800 dark:text-gray-200">{rowName(row)}</span>
                 {#if !row.is_active_criteria}
                   <span class="rounded-full bg-gray-200 px-2 py-0.5 text-[10px] font-semibold uppercase text-gray-600 dark:bg-gray-700 dark:text-gray-300">{t("initiative_detail_modal.diag_inactive", "Retired criterion")}</span>
                 {/if}
               </div>
-              {#if row.description}
-                <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">{row.description}</p>
+              {#if rowDescription(row)}
+                <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">{rowDescription(row)}</p>
               {/if}
               {#if editsCreator || rationaleOf(row)}
                 <div class="mt-2 flex justify-end">

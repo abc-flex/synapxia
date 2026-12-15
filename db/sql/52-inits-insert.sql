@@ -10,6 +10,22 @@ INSERT INTO criterias (code, name, description, list) VALUES
 ('RISK_IMPACT', 'Operational risk and impact', 'Level of operational risk', 'RISK_IMPACT'),
 ('SUSTAINABILITY', 'Sustainability and expected adoption level', 'Level of usage and adoption', 'SUSTAINABILITY');
 
+-- Spanish names and descriptions (shared translations store, specs/011);
+-- the English text stays in criterias and is the fallback.
+INSERT INTO translations (entity, entity_key, field, lang, value) VALUES
+('CRITERIA', 'CLARITY_MATURITY',  'name',        'es', 'Claridad y madurez de la necesidad'),
+('CRITERIA', 'CLARITY_MATURITY',  'description', 'es', 'Nivel de definición de la necesidad'),
+('CRITERIA', 'SUPPORT_OBJECTIVE', 'name',        'es', 'Objetivo del apoyo'),
+('CRITERIA', 'SUPPORT_OBJECTIVE', 'description', 'es', 'Tipo de apoyo requerido'),
+('CRITERIA', 'COMPLEXITY',        'name',        'es', 'Complejidad técnica y funcional'),
+('CRITERIA', 'COMPLEXITY',        'description', 'es', 'Nivel de complejidad de la solución'),
+('CRITERIA', 'DATA_INTEGRATIONS', 'name',        'es', 'Datos e integraciones'),
+('CRITERIA', 'DATA_INTEGRATIONS', 'description', 'es', 'Uso de datos e integraciones'),
+('CRITERIA', 'RISK_IMPACT',       'name',        'es', 'Riesgo e impacto operativo'),
+('CRITERIA', 'RISK_IMPACT',       'description', 'es', 'Nivel de riesgo operativo'),
+('CRITERIA', 'SUSTAINABILITY',    'name',        'es', 'Sostenibilidad y nivel de adopción esperado'),
+('CRITERIA', 'SUSTAINABILITY',    'description', 'es', 'Nivel de uso y adopción');
+
 -- **********************************
 -- ******* Table initiatives ********
 -- **********************************

@@ -4,12 +4,14 @@
  */
 
 import { apiGet, apiPost, apiPut, apiDelete, buildQueryString } from './api';
-import type { Criteria, CriteriaCreate, CriteriaUpdate } from '../types/api';
+import type { Criteria, CriteriaCreate, CriteriaMatrix, CriteriaMatrixEntry, CriteriaUpdate } from '../types/api';
 
 // Interface for select options with value and label
 export interface CriteriaSelectOption {
   value: string;
   label: string;
+  /** The label in every language (specs/011). */
+  labels?: Record<string, string>;
 }
 
 /**
@@ -67,4 +69,20 @@ export async function updateCriteria(code: string, data: CriteriaUpdate): Promis
  */
 export async function deleteCriteria(code: string): Promise<void> {
   return apiDelete<void>(`/api/criterias/${encodeURIComponent(code)}`);
+}
+
+/**
+ * Every active criterion with its name and description in every language, plus
+ * the scale lists it can use (the criteria administration, specs/011).
+ */
+export async function getCriteriaMatrix(): Promise<CriteriaMatrix> {
+  return apiGet<CriteriaMatrix>(`/api/criterias/matrix`);
+}
+
+/**
+ * Replace the criteria in one transaction: `criteria` is the FULL set (a
+ * criterion left out is removed; a blank translation is removed).
+ */
+export async function saveCriteriaMatrix(criteria: CriteriaMatrixEntry[]): Promise<CriteriaMatrix> {
+  return apiPut<CriteriaMatrix>(`/api/criterias/matrix`, { criteria });
 }

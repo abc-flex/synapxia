@@ -51,6 +51,19 @@ class Criteria(CriteriaBase, table=True):
     __tablename__ = "criterias"
 
 
+class CriteriaRead(CriteriaBase):
+    """A criterion as the routes return it: every column plus its name and
+    description in every language (default `en` included), from the shared
+    translations store (specs/011). `name`/`description` stay the default text."""
+    names: Dict[str, str] = Field(default_factory=dict)
+    descriptions: Dict[str, str] = Field(default_factory=dict)
+
+
+_TRANSLATIONS_HELP = (
+    "Texts in languages other than the default (en), lang → text. "
+    "A blank text removes that translation; a language left out is unchanged.")
+
+
 class CriteriaCreate(SQLModel):
     code: str = Field(max_length=50, description="Unique criteria code")
     name: str = Field(max_length=100, description="Criteria name")
@@ -60,6 +73,8 @@ class CriteriaCreate(SQLModel):
         default=None, max_length=50, description="List criteria code")
     is_active: Optional[bool] = Field(
         default=True, description="Indicates if the criteria is active")
+    names: Optional[Dict[str, Optional[str]]] = Field(default=None, description=_TRANSLATIONS_HELP)
+    descriptions: Optional[Dict[str, Optional[str]]] = Field(default=None, description=_TRANSLATIONS_HELP)
 
 
 class CriteriaUpdate(SQLModel):
@@ -71,6 +86,36 @@ class CriteriaUpdate(SQLModel):
         default=None, max_length=50, description="List criteria code")
     is_active: Optional[bool] = Field(
         default=None, description="Indicates if the criteria is active")
+    names: Optional[Dict[str, Optional[str]]] = Field(default=None, description=_TRANSLATIONS_HELP)
+    descriptions: Optional[Dict[str, Optional[str]]] = Field(default=None, description=_TRANSLATIONS_HELP)
+
+
+class CriteriaMatrixEntry(SQLModel):
+    """One criterion of the administration matrix (specs/011): its code, its
+    scale list, and its name and description in every language (lang → text;
+    the default language `en` is the criterion's own columns)."""
+    code: str = Field(description="Criterion code (permanent once saved)")
+    list: Optional[str] = Field(default=None, description="Scale list (a list of type CRITERIA)")
+    names: Dict[str, str] = Field(default_factory=dict, description="Name per language; `en` is required")
+    descriptions: Dict[str, str] = Field(default_factory=dict, description="Description per language; blank removes it")
+
+
+class CriteriaListOption(SQLModel):
+    value: str
+    label: str
+
+
+class CriteriaMatrix(SQLModel):
+    default_lang: str
+    languages: List[str] = Field(default_factory=list)
+    lists: List[CriteriaListOption] = Field(default_factory=list)
+    criteria: List[CriteriaMatrixEntry] = Field(default_factory=list)
+
+
+class CriteriaMatrixSave(SQLModel):
+    criteria: List[CriteriaMatrixEntry] = Field(
+        default_factory=list,
+        description="The FULL set of active criteria; a criterion left out is removed (logical delete)")
 
 
 class InitiativeUpdate(SQLModel):
@@ -227,6 +272,10 @@ class DiagnosticRow(SQLModel):
     creator_labels: Optional[Dict[str, str]] = None
     reviewer_labels: Optional[Dict[str, str]] = None
     rationale: Optional[str] = None
+    # The criterion's name and description in every language (lang → text,
+    # default included); `name`/`description` stay the default text (specs/011).
+    names: Optional[Dict[str, str]] = None
+    descriptions: Optional[Dict[str, str]] = None
 
 
 class DiagnosticsResponse(SQLModel):

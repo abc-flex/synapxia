@@ -60,6 +60,24 @@ CREATE TABLE list_items (
     CONSTRAINT pk_list_items PRIMARY KEY (list, lang, value)
 );
 
+-- Table translations
+-- Shared store for configuration texts (criteria names, ...) in the languages
+-- other than the default (en). The default text lives in each entity's own
+-- columns and is the fallback. No FK: (entity, entity_key) points at a
+-- different table per entity; api/app/internal/translations.py validates it.
+-- A cleared translation is logically deleted (is_active = FALSE).
+CREATE TABLE translations (
+    entity      VARCHAR(50)   NOT NULL,
+    entity_key  VARCHAR(100)  NOT NULL,
+    field       VARCHAR(30)   NOT NULL,
+    lang        VARCHAR(10)   NOT NULL,
+    value       VARCHAR(2000) NOT NULL,
+    is_active   BOOLEAN       NOT NULL DEFAULT TRUE,
+    created_at  TIMESTAMPTZ   NOT NULL DEFAULT NOW(),
+    updated_at  TIMESTAMPTZ,
+    CONSTRAINT pk_translations PRIMARY KEY (entity, entity_key, field, lang)
+);
+
 -- Table profiles
 CREATE TABLE profiles (
     code        VARCHAR(50)  NOT NULL,

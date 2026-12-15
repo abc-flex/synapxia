@@ -1,64 +1,15 @@
 ---
+/**
+ * Criterias — every diagnosis criterion with its name and description in every
+ * language, edited as one table (CriteriaMatrix.svelte, specs/011), the same
+ * way list values are edited on /admin/list_items.
+ */
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumb from "../../components/core/Breadcrumb.astro";
-import DataTable from "../../components/table/DataTable.astro";
-import CrudModal from "../../components/forms/CrudModal.astro";
-import Toast from "../../components/Toast.astro";
-import { getCriterias } from "@/lib/criterias";
-import { getListsbyType } from "@/lib/lists";
-
-// Fetch criterias from API
-let criterias: any[] = [];
-let errorMessage: string | null = null;
-try {
-  const apiCriterias = await getCriterias();
-  criterias = apiCriterias;
-} catch (error) {
-  console.error('Failed to fetch criterias:', error);
-  errorMessage = error instanceof Error ? error.message : 'Failed to fetch criterias from API';
-  // Fallback to empty array to still render the page
-  criterias = [];
-}
-
-// Fetch lists from API
-let lists: any[] = [];
-lists = await getListsbyType('CRITERIA');
-
-const columns = [
-  { key: "code", label: "criteria_modal.code", visible: false },
-  { key: "name", label: "criteria_modal.name", as: "title", subtitleKey: "code", subtitleFormat: "text" },
-];
-
-const data = criterias.map((item) => ({
-  id: item.code,
-  code: item.code,
-  name: item.name,
-  description: item.description,
-  list: item.list,
-  list_name: lists.find((l) => l.code === item.list)?.label || item.list,
-  is_active: item.is_active,
-  created_at: item.created_at,
-  updated_at: item.updated_at,
-}));
-const formFields = [
-  { key: "code", label: "criteria_modal.code", pk: true, required: true },
-  { key: "name", label: "criteria_modal.name", required: true },
-  { key: "list", label: "criteria_modal.list", type: "select" as const, options: lists, required: false },
-  {
-    key: "description",
-    label: "criteria_modal.description",
-    type: "textarea" as const,
-    required: false,
-  },
-];
-const fieldKeys = formFields.map((f) => f.key);
 ---
 
 <BaseLayout>
-  {errorMessage && <Toast message={errorMessage} variant="error" open={true} />}
-
   <div class="mx-auto w-full max-w-full md:p-0">
-    <!-- Breadcrumb Start -->
     <Breadcrumb
       moduleName="Initiatives"
       pageName="Criterias"
@@ -68,107 +19,16 @@ const fieldKeys = formFields.map((f) => f.key);
       pageNameKey="menu_options.criterias"
       pageTitleKey="menu_options.criterias"
     />
-    <!-- Breadcrumb End -->
 
-    <CrudModal
-      mode="create"
-      modalId="criteria-create-modal"
-      entityName="Criteria"
-      fields={formFields}
-      showTrigger={false}
-    />
-    <CrudModal
-      mode="edit"
-      modalId="criteria-edit-modal"
-      entityName="Criteria"
-      fields={formFields}
-      showTrigger={false}
-    />
-    <CrudModal
-      mode="delete"
-      modalId="criteria-delete-modal"
-      entityName="Criteria"
-      fields={formFields}
-      showTrigger={false}
-    />
-
-    <div
-      id="criterias-data"
-      data-rows={encodeURIComponent(JSON.stringify(data))}
-      data-keys={encodeURIComponent(JSON.stringify(fieldKeys))}
-      class="hidden"
-      aria-hidden="true"
-    >
-    </div>
-
-    <script>
-      import { initCrudPage } from "@/lib/crudClient";
-      import {
-        createCriteria,
-        updateCriteria,
-        deleteCriteria,
-      } from "@/lib/criterias";
-      import { showToast, flashToast } from "@/lib/toast";
-
-      initCrudPage({
-        dataId: "criterias-data",
-        editModalId: "criteria-edit-modal",
-        deleteModalId: "criteria-delete-modal",
-      });
-
-      // Handle CRUD form submissions
-      document.addEventListener("crud-submit", async (e) => {
-        const { modalId, mode, data } = e.detail;
-
-        try {
-          if (mode === "create") {
-            // Create new criteria
-            await createCriteria({
-              code: data.code,
-              name: data.name,
-              description: data.description,
-              list: data.list,
-              is_active: data.is_active !== false,
-            });
-
-            flashToast("Criteria created successfully!");
-            window.location.reload();
-          } else if (mode === "edit") {
-            // Update existing criteria
-            await updateCriteria(data.id, {
-              name: data.name,
-              description: data.description,
-              list: data.list,
-              is_active: data.is_active !== false,
-            });
-
-            flashToast("Criteria updated successfully!");
-            window.location.reload();
-          } else if (mode === "delete") {
-            // Delete criteria
-            await deleteCriteria(data.id);
-
-            flashToast("Criteria deleted successfully!");
-            window.location.reload();
-          }
-        } catch (error) {
-          console.error("CRUD operation failed:", error);
-          showToast(error.message || "An error occurred", "error");
-        }
-      });
-    </script>
-
-    <div class="space-y-5 sm:space-y-6">
-      <div class="space-y-5 sm:space-y-6">
-        <!-- ====== Table Start -->
-        <DataTable
-          columns={columns}
-          data={data}
-          tableId="criterias"
-          i18Item="criteria"
-        />
-        <!-- ====== Table End -->
-      </div>
-    </div>
+    <div id="criteria-matrix-root"></div>
   </div>
+
+  <script>
+    // Mount the Svelte component manually (bundled @/ script, no island codegen).
+    import { mount } from "svelte";
+    import CriteriaMatrix from "@/components/svelte/CriteriaMatrix.svelte";
+
+    const root = document.getElementById("criteria-matrix-root");
+    if (root) mount(CriteriaMatrix, { target: root });
+  </script>
 </BaseLayout>

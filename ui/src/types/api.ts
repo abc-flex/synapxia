@@ -1216,6 +1216,9 @@ export interface DiagnosticRow {
   creator_labels?: Record<string, string> | null;
   reviewer_labels?: Record<string, string> | null;
   rationale?: string | null;
+  /** The criterion's name and description in every language (default included), specs/011. */
+  names?: Record<string, string> | null;
+  descriptions?: Record<string, string> | null;
 }
 
 export interface DiagnosticsResponse {
@@ -1433,6 +1436,9 @@ export interface Criteria {
   is_active: boolean;
   created_at: string;
   updated_at?: string;
+  /** Name and description in every language (default `en` included), specs/011. */
+  names?: Record<string, string>;
+  descriptions?: Record<string, string>;
 }
 
 export interface CriteriaCreate {
@@ -1441,6 +1447,9 @@ export interface CriteriaCreate {
   description?: string;
   list?: string;
   is_active?: boolean;
+  /** Non-default languages only (lang → text); blank removes. */
+  names?: Record<string, string>;
+  descriptions?: Record<string, string>;
 }
 
 export interface CriteriaUpdate {
@@ -1448,6 +1457,24 @@ export interface CriteriaUpdate {
   description?: string;
   list?: string;
   is_active?: boolean;
+  /** Non-default languages only (lang → text); blank removes, omitted = unchanged. */
+  names?: Record<string, string>;
+  descriptions?: Record<string, string>;
+}
+
+/** One criterion of the administration matrix (specs/011). `en` is the default language. */
+export interface CriteriaMatrixEntry {
+  code: string;
+  list?: string | null;
+  names: Record<string, string>;
+  descriptions: Record<string, string>;
+}
+
+export interface CriteriaMatrix {
+  default_lang: string;
+  languages: string[];
+  lists: { value: string; label: string }[];
+  criteria: CriteriaMatrixEntry[];
 }
 
 // Bug report (Support module): user-submitted report with an optional

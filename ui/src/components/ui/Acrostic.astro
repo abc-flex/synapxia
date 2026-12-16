@@ -1,0 +1,20 @@
+---
+/**
+ * Acrostic — what the name SynapxIA stands for, with the letters of the name
+ * in bold. The letters are the same in every language; only the text after
+ * each one changes (`home_page.acrostic.{0..7}`, spaces included), so the
+ * regular data-i18n patch translates it and the <strong> tags survive.
+ */
+import { t } from "@/i18n";
+import { getLocale } from "@/utils/getLocale";
+
+interface Props {
+  class?: string;
+  letterClass?: string;
+}
+const { class: className = "", letterClass = "font-extrabold text-white" } = Astro.props;
+const locale = getLocale(Astro);
+const letters = ["S", "Y", "N", "A", "P", "X", "I", "A"];
+---
+
+<p class={className}>{letters.map((letter, i) => (<Fragment><strong class={letterClass}>{letter}</strong><span data-i18n={`home_page.acrostic.${i}`}>{t(locale, `home_page.acrostic.${i}`)}</span></Fragment>))}</p>

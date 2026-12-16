@@ -36,9 +36,9 @@ api/
 │   ├── main.py                  # FastAPI app, CORS, router registration, startup events
 │   ├── internal/                # Cross-domain plumbing — reuse, never duplicate
 │   │   └── dependencies.py      # get_db_session, engine, DATABASE_URL config
-│   ├── auth/                    # JWT + password hashing + /me + register/login
-│   │   ├── routes.py            # /api/auth/login, /register, /me, /change-password
-│   │   └── schemas.py           # UserRead, UserCreate, UserUpdate (shared with admin)
+│   ├── auth/                    # JWT + password hashing + /me + login
+│   │   ├── routes.py            # /api/auth/login, /me, /change-password
+│   │   └── schemas.py           # UserRead, UserUpdate
 │   ├── admin/                   # Governance: users, profiles, units, modules, options, privileges, lists
 │   │   ├── internal/
 │   │   │   └── models.py        # SQLModel tables + Create/Update schemas
@@ -112,8 +112,8 @@ All routes are prefixed `/api/`. Health check at `/health`. OpenAPI at `/docs`.
 | Method | Path | Purpose |
 |--------|------|---------|
 | POST | `/api/auth/login` | OAuth2PasswordRequestForm → JWT + user info |
-| POST | `/api/auth/register` | Create user (validates uniqueness on username + email) |
 | GET  | `/api/auth/me` | Current user from `Authorization: Bearer …` or the `auth_token` cookie (Bearer is tried first) |
+| PATCH | `/api/auth/me` | Update own data; `profile` and `unit` are ignored, as `is_superuser` is |
 | POST | `/api/auth/refresh` | Refresh token (Bearer) → new access token in the body **and** a renewed `auth_token` cookie |
 | POST | `/api/auth/change-password` | Verify old, hash new, update |
 | POST | `/api/auth/logout` | Stateless (client clears token) |

@@ -14,12 +14,12 @@
 import { defineMiddleware } from "astro:middleware";
 import { ssrContext } from "@/lib/api";
 
-const PUBLIC_ROUTES = ["/login", "/signup", "/", "/index"];
+const PUBLIC_ROUTES = ["/login", "/", "/index"];
 
 export const onRequest = defineMiddleware((ctx, next) => {
   const token = ctx.cookies.get("auth_token")?.value;
   const path = ctx.url.pathname;
-  const isAuthScreen = path === "/login" || path === "/signup";
+  const isAuthScreen = path === "/login";
   const isPublic = PUBLIC_ROUTES.includes(path);
 
   // Don't auth-gate the API proxy itself or Astro asset routes.

@@ -3,7 +3,7 @@
  * Handles user authentication, token management, and authorization
  */
 
-import { apiPost, apiGet, getApiUrl } from './api';
+import { apiGet, getApiUrl } from './api';
 import type { UserRead } from '../types/api';
 
 export interface LoginRequest {
@@ -15,16 +15,6 @@ export interface LoginResponse {
   access_token: string;
   token_type: string;
   user: UserRead;  // synthesized client-side from a follow-up GET /me
-}
-
-export interface RegisterRequest {
-  username: string;
-  email: string;
-  password: string;
-  first_name: string;
-  last_name: string;
-  profile: string;   // FK → profiles.code (was: menu_role)
-  unit: string;      // FK → business_units.code (was: business_unit)
 }
 
 export interface ChangePasswordRequest {
@@ -284,14 +274,6 @@ export function refreshAccessToken(): Promise<boolean> {
   })();
 
   return inflightRefresh;
-}
-
-/**
- * Register a new user
- */
-export async function register(userData: RegisterRequest): Promise<UserRead> {
-  const response = await apiPost<UserRead>('/api/auth/register', userData);
-  return response;
 }
 
 /**

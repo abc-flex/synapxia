@@ -1,17 +1,19 @@
 """
 Authentication routes — fully on fastapi-users.
 
-All auth endpoints (`/login`, `/logout`, `/register`, `/me`, …) are the
+All auth endpoints (`/login`, `/logout`, `/me`, …) are the
 fastapi-users defaults mounted directly under ``/api/auth``. The custom shim
 that previously lived here was removed in favor of the library implementation.
+
+There is no self-registration: the library's register router is deliberately not
+mounted. Accounts are created by an administrator through ``POST /api/users/``
+(``ADMIN/USERS`` edit privilege).
 
 Key customizations:
 - ``BcryptPasswordHelper`` — uses passlib bcrypt so existing ``$2b$12$…``
   hashes in the DB keep working (fastapi-users v13 defaults to argon2).
 - ``UserManager.authenticate`` — overridden to accept either username OR
   email (default only accepts email).
-- ``UserManager.create`` — validates that the referenced ``profile`` and
-  ``unit`` exist before persisting (preserves prior register behavior).
 """
 import logging
 import secrets
@@ -33,11 +35,11 @@ from passlib.context import CryptContext
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlmodel import select
 
-from ..admin.internal.models import BusinessUnit, Profile, User
+from ..admin.internal.models import User
 from ..core.config import settings
 from ..internal.dependencies import get_async_session
 from .models import RefreshToken
-from .schemas import UserCreate, UserRead, UserUpdate
+from .schemas import UserRead, UserUpdate
 
 logger = logging.getLogger(__name__)
 
@@ -106,7 +108,7 @@ async def get_user_db(session: AsyncSession = Depends(get_async_session)):
 
 
 class UserManager(IntegerIDMixin, BaseUserManager[User, int]):
-    """User manager: bcrypt hashing + username-or-email login + FK validation."""
+    """User manager: bcrypt hashing + username-or-email login."""
 
     reset_password_token_secret = SECRET_KEY
     verification_token_secret = SECRET_KEY
@@ -145,38 +147,6 @@ class UserManager(IntegerIDMixin, BaseUserManager[User, int]):
             await self.user_db.update(user, {"hashed_password": updated_password_hash})
 
         return user
-
-    async def create(
-        self,
-        user_create,
-        safe: bool = False,
-        request=None,
-    ) -> User:
-        """Validate FKs to profiles/business_units before delegating to the default create."""
-        session: AsyncSession = self.user_db.session
-
-        profile_code = getattr(user_create, "profile", None)
-        if profile_code:
-            result = await session.execute(select(Profile).where(Profile.code == profile_code))
-            if result.scalars().first() is None:
-                raise HTTPException(
-                    status_code=status.HTTP_400_BAD_REQUEST,
-                    detail=f"Profile '{profile_code}' does not exist",
-                )
-
-        unit_code = getattr(user_create, "unit", None)
-        if unit_code:
-            result = await session.execute(select(BusinessUnit).where(BusinessUnit.code == unit_code))
-            if result.scalars().first() is None:
-                raise HTTPException(
-                    status_code=status.HTTP_400_BAD_REQUEST,
-                    detail=f"Business unit '{unit_code}' does not exist",
-                )
-
-        return await super().create(user_create, safe=safe, request=request)
-
-    async def on_after_register(self, user: User, request=None) -> None:
-        logger.info(f"User {user.username} registered successfully")
 
     async def on_after_login(self, user: User, request=None, response=None) -> None:
         logger.info(f"User {user.username} logged in")
@@ -341,12 +311,9 @@ async def refresh_access_token(
     return {"access_token": new_access_token, "token_type": "bearer"}
 
 
-# POST /register
-router.include_router(fastapi_users.get_register_router(UserRead, UserCreate))
-
 # GET /me, PATCH /me, GET /{id}, PATCH /{id}, DELETE /{id}
 # NOTE: PATCH /me lets the authenticated user change their own password by
-# sending {"password": "..."}. There is no old-password verification — having
+# sending {"password": "..."}; `profile` and `unit` are ignored (UserUpdate). There is no old-password verification — having
 # a valid JWT is the proof of identity.
 router.include_router(fastapi_users.get_users_router(UserRead, UserUpdate))
 

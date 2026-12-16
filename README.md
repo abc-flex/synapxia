@@ -1,11 +1,12 @@
 # SynapxIA
 
+> **SY**nergy **N**etwork to **A**dvance the **P**ractice, e**X**pansion, **I**ntegration & **A**doption of AI  
+> *Soluciones Y Networking para la Adopción, Práctica y eXpansión de la Inteligencia Artificial*
+
+**Connecting teams, knowledge and processes to drive generative and agentic AI across organizations**  
+*Conectando equipos, conocimiento y procesos para impulsar la IA generativa y agéntica en las organizaciones*
+
 **SynapxIA** is a platform designed to support the organized, measurable, and sustainable adoption of Generative Artificial Intelligence within an organization.
-
-The name **SynapxIA** stands for:
-
-> **SYstem for Next-gen AI Practice, eXpansion & Intelligent Adoption**  
-> *SIstema de Nivel Avanzado para la Práctica y eXpansión de la Inteligencia Artificial*
 
 SynapxIA aims to become a central point for coordinating AI initiatives, classifying and reusing digital assets, managing teams, measuring adoption levels, analyzing generated impact, and connecting AI opportunities with the organization's business processes.
 
@@ -76,7 +77,7 @@ analysis — documented in [`Services Evaluated.md`](Services%20Evaluated.md) �
 | DevOps repositories / software forges | GitHub, GitLab, Azure DevOps | Contribution/review workflow, versioning, history |
 | Artifact managers | JFrog Artifactory, Sonatype Nexus | A single, classified registry of reusable assets |
 | Internal developer portals (IDP) | Backstage, Port, Datadog IDP | Catalog with ownership, permissions, maturity/adoption scorecards |
-| AI / ML / GenAI hubs | Hugging Face Hub, LangSmith, GPTs | Curated catalogs per asset family, characterizations, publication |
+| AI / ML / GenAI hubs | Hugging Face Hub, LangSmith | Curated catalogs per asset family, characterizations, publication |
 | Internal communities & Q&A | Stack Internal, Discourse, GitHub Discussions | Community layer: votes, comments, questions/answers, favorites |
 | Initiative & idea prioritization | Aha!, Productboard, Jira Product Discovery | Initiative activation, diagnosis, prioritization, tracking |
 | BI / analytics dashboards | Power BI, Looker Studio, Tableau, Metabase | Dashboards, reports, parameters, embedded analytics |

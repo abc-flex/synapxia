@@ -83,12 +83,11 @@ ui/
     ├── env.d.ts                # ImportMeta env types
     ├── layouts/
     │   ├── BaseLayout.astro    # AUTH layout: Header + Sidebar + slot
-    │   └── Layout.astro        # MINIMAL layout: login / signup / full-screen pages
+    │   └── Layout.astro        # MINIMAL layout: login / full-screen pages
     ├── pages/                  # File-based routing
     │   ├── index.astro                 # Landing
     │   ├── dashboard.astro             # Authenticated dashboard (Layout, not BaseLayout)
     │   ├── login.astro
-    │   ├── signup.astro
     │   ├── profile.astro
     │   ├── forms.astro                 # Form component showcase
     │   ├── admin/
@@ -159,7 +158,7 @@ ui/
     │   ├── api.ts                      # ⭐ Fetch wrapper: GET/POST/PUT/DELETE + auth header
     │   ├── crudClient.js               # Modal ↔ form ↔ event bus glue (bundle via @/lib/crudClient)
     │   ├── datatable.ts                # Pure DataTable cell helpers (statusTone/formatDate/formatRelative/renderSubtitle)
-    │   ├── auth.ts                     # login/register/logout/getCurrentUser + token storage
+    │   ├── auth.ts                     # login/logout/getCurrentUser + token storage
     │   ├── navigation.ts               # Builds sidebar from modules + options API
     │   ├── users.ts                    # Canonical example — copy when adding a new entity
     │   ├── profiles.ts
@@ -245,7 +244,6 @@ ui/
 | `index.astro` | `/` | `Layout` (no auth) |
 | `dashboard.astro` | `/dashboard` | `Layout` (full-screen, not sidebar) |
 | `login.astro` | `/login` | `Layout` |
-| `signup.astro` | `/signup` | `Layout` |
 | `profile.astro` | `/profile` | `BaseLayout` |
 | `forms.astro` | `/forms` | `BaseLayout` |
 
@@ -313,7 +311,7 @@ document.addEventListener("crud-submit", async (e) => {
   account, notifications) + sidebar (modules + options from `getNavigationData()`).
   Use for every page under `admin/`, `taxo/`, `lib/`, `collab/` (and `/profile`,
   `/forms`).
-- **`Layout.astro`** — minimal HTML shell, no nav. Use for `/login`, `/signup`,
+- **`Layout.astro`** — minimal HTML shell, no nav. Use for `/login`,
   `/index`, `/dashboard` (which is a standalone full-screen experience).
 - **`@` alias** resolves to `ui/src/` via `fileURLToPath(new URL('./src', import.meta.url))`
   in `astro.config.mjs`. Use `import X from '@/lib/api'`, not `../../lib/api`.
@@ -422,7 +420,6 @@ export async function deleteEntity(key: string): Promise<void> {
 
 **Auth service** — `ui/src/lib/auth.ts`:
 - `login(credentials) → LoginResponse` — POST OAuth2PasswordRequestForm
-- `register(data) → UserRead`
 - `getCurrentUser() → UserRead` — `/api/auth/me`
 - `logout() → void` — clears the cookie server-side, revokes the refresh token, clears local state
 - `changePassword({ old_password, new_password })`
@@ -726,7 +723,7 @@ formally extended to UI changes — currently UI is manual-verification per quic
 - **i18n in both files** — every visible string in both `en.json` and `es.json`,
   same key path.
 - **Layouts** — `BaseLayout` for sidebar pages, `Layout` for full-screen / unauthenticated
-  (login, signup, full dashboard).
+  (login, full dashboard).
 - **`@` alias** — use `@/lib/api`, never relative `../../lib/api`.
 
 ---

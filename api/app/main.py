@@ -83,7 +83,7 @@ logger = logging.getLogger(__name__)
 app = FastAPI(
     title="SynapxIA API",
     version="1.0.0",
-    description="API for AI adoption management - SYstem for Next-gen AI Practice, eXpansion & Intelligent Adoption",
+    description="API for AI adoption management - SYnergy Network to Advance the Practice, eXpansion, Integration & Adoption of AI",
     openapi_tags=[
         {
             "name": "authentication",
@@ -491,7 +491,7 @@ def read_root() -> dict:
 
     return {
         "name": "SynapxIA API",
-        "description": "SYstem for Next-gen AI Practice, eXpansion & Intelligent Adoption",
+        "description": "SYnergy Network to Advance the Practice, eXpansion, Integration & Adoption of AI",
         "version": app.version,
         "docs": {
             "swagger": "/docs",

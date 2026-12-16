@@ -19,17 +19,6 @@ class UserRead(schemas.BaseUser[int]):
     last_login_at: Optional[datetime] = None
 
 
-class UserCreate(schemas.BaseUserCreate):
-    """User create schema - used for registration."""
-    username: str
-    email: str
-    password: str
-    first_name: str
-    last_name: str
-    profile: str
-    unit: str
-
-
 class UserUpdate(schemas.BaseUserUpdate):
     """User update schema."""
     email: Optional[str] = None
@@ -39,3 +28,15 @@ class UserUpdate(schemas.BaseUserUpdate):
     last_name: Optional[str] = None
     profile: Optional[str] = None
     unit: Optional[str] = None
+
+    def create_update_dict(self):
+        """Fields a user may change on their own account (PATCH /api/auth/me).
+
+        `profile` and `unit` decide what the user can access, so they are
+        ignored here, like `is_superuser`. Superusers (PATCH /api/auth/{id})
+        go through `create_update_dict_superuser`, which keeps them.
+        """
+        data = super().create_update_dict()
+        data.pop("profile", None)
+        data.pop("unit", None)
+        return data

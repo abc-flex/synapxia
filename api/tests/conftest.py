@@ -23,7 +23,7 @@ def session_fixture():
 
 @pytest.fixture(name="async_session_override", scope="session")
 def async_session_override_fixture(tmp_path_factory):
-    """fastapi-users (login, /me, register) reads users through its own async
+    """fastapi-users (login, /me) reads users through its own async
     session. Point it at a throwaway SQLite file instead of the real Postgres.
     NullPool: TestClient runs each request on a fresh event loop, so a pooled
     connection from an earlier request would be bound to a closed loop.

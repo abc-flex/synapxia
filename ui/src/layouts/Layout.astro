@@ -1,6 +1,8 @@
 ---
 import "../styles/globals.css";
 import ClientTranslations from "../components/ClientTranslations.astro";
+import { t } from "@/i18n";
+import { getLocale } from "@/utils/getLocale";
 
 interface Props {
   title?: string;
@@ -32,11 +34,12 @@ const {
         } catch (e) {}
       })();
     </script>
+    <meta name="description" content={t(getLocale(Astro), "home_page.tagline")} />
     <title>{title}</title>
   </head>
   <body class="bg-slate-50 text-slate-900 dark:bg-gray-950 dark:text-white">
     {/* Theme-aware bg/text mirrors BaseLayout so this minimal layout (landing,
-        login, signup, dashboard) renders correctly in dark mode — the global
+        login, dashboard) renders correctly in dark mode — the global
         base `body` rule in globals.css is light-only. */}
     <ClientTranslations />
     <slot />

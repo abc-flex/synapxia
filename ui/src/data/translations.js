@@ -2,7 +2,7 @@ export const translations = {
   en: {
     header: {
       subtitle:
-        "SYstem for Next-gen AI Practice, eXpansion & Intelligent Adoption"
+        "SYnergy Network to Advance the Practice, eXpansion, Integration & Adoption of AI"
     },
     labels: {
       language: "Language",
@@ -51,7 +51,7 @@ export const translations = {
   },
   es: {
     header: {
-      subtitle: "Sistema para Insight, Adopción, Práctica y eXpansión a través de Agentes Inteligentes"
+      subtitle: "Soluciones Y Networking para la Adopción, Práctica y eXpansión de la Inteligencia Artificial"
     },
     labels: {
       language: "Idioma",

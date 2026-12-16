@@ -1032,7 +1032,6 @@
   "login_page": {
     "title": "Inicia Sesión",
     "welcome": "Bienvenido",
-    "welcome_back": "Bienvenido de nuevo",
     "username_label": "Usuario o Correo",
     "username_placeholder": "tu@empresa.com",
     "password": "Contraseña",
@@ -1044,8 +1043,6 @@
     "sign_in": "Inicia Sesión",
     "signing_in": "Iniciando sesión…",
     "or": "O",
-    "no_account": "¿No tienes cuenta?",
-    "sign_up": "Registrarse",
     "provider_google_title": "Inicia sesión con Google (próximamente)",
     "provider_microsoft_title": "Inicia sesión con Microsoft (próximamente)",
     "email_required": "El correo es requerido",
@@ -1090,10 +1087,64 @@
     "empty_message": "No se encontraron Métricas",
     "delete_confirmation": "¿Está seguro de que desea eliminar esta Métrica?"
   },
+  "evaluated_platforms": {
+    "title": "Plataformas estudiadas",
+    "subtitle": "Ocho familias de servicios que revisamos para definir qué hace SynapxIA.",
+    "reviewed": "Qué revisamos",
+    "adopted": "Qué toma SynapxIA",
+    "source": "Referencia",
+    "bpmn_tools": "Herramientas BPMN",
+    "process_maps": "Mapas de proceso",
+    "porter": "Cadena de valor de Porter",
+    "families": {
+      "devops": {
+        "name": "Repositorios DevOps",
+        "reviewed": "Versionamiento, solicitudes de cambio y revisión, incidencias, discusiones, entregas y trazabilidad con el código fuente.",
+        "adopted": "El flujo para proponer, revisar y publicar cada activo, con sus versiones y su historial."
+      },
+      "artifacts": {
+        "name": "Gestores de artefactos",
+        "reviewed": "Registro formal y versionado de paquetes, binarios, contenedores, librerías y modelos de aprendizaje automático.",
+        "adopted": "Un repositorio único de activos de IA, clasificado con una taxonomía compartida."
+      },
+      "portals": {
+        "name": "Portales internos de desarrollo",
+        "reviewed": "Catálogo de servicios, responsables, documentación técnica, tableros de puntaje, acciones de autoservicio y madurez operacional.",
+        "adopted": "Un catálogo gobernado con responsables y permisos, la adopción medida por equipo y unidad, y la conexión con los procesos."
+      },
+      "ai_hubs": {
+        "name": "Hubs de IA, aprendizaje automático e IA generativa",
+        "reviewed": "Registro de modelos, conjuntos de datos, aplicaciones de IA y prompts, con versiones, metadatos, evaluaciones, permisos y publicación.",
+        "adopted": "Catálogos curados de prompts, MCP, agentes, flujos, skills, asistentes, aplicaciones RAG y modelos, cada uno con sus propias características."
+      },
+      "communities": {
+        "name": "Comunidades y preguntas internas",
+        "reviewed": "Foros, preguntas, respuestas aceptadas, comentarios, etiquetas, votación, reputación y conocimiento reutilizable.",
+        "adopted": "Votos, comentarios, preguntas y respuestas, favoritos y etiquetas, junto a cada activo."
+      },
+      "initiatives": {
+        "name": "Gestión y priorización de iniciativas",
+        "reviewed": "Captura de ideas y oportunidades, evaluación por criterios, priorización, diagnóstico y seguimiento del ciclo de vida.",
+        "adopted": "Iniciativas de IA con diagnóstico por criterios (claridad, soporte, complejidad, datos, riesgo y sostenibilidad), prioridad e impacto esperado."
+      },
+      "analytics": {
+        "name": "Inteligencia de negocios y tableros",
+        "reviewed": "Indicadores, tableros de puntaje, reportes embebidos, parámetros y control de acceso a los tableros.",
+        "adopted": "Un catálogo de tableros con parámetros, ejecuciones registradas, favoritos y permisos, para seguir el uso, la adopción y el impacto."
+      },
+      "processes": {
+        "name": "Modelado de procesos y cadena de valor",
+        "reviewed": "Procesos primarios y de soporte, mapas y modelos que muestran dónde interviene la tecnología en la operación.",
+        "adopted": "Cadenas de valor y mapas de procesos que conectan las iniciativas y los activos de IA con los procesos reales del negocio."
+      }
+    },
+    "conclusion": "El objetivo no fue replicar ninguna, sino identificar las capacidades que debían reunirse en un solo lugar y conectarlas sobre un modelo de datos común."
+  },
   "home_page": {
     "eyebrow": "Plataforma de Gobierno de IA",
     "title": "SynapxIA",
-    "subtitle": "SIstema de Nivel Avanzado para la Práctica y eXpansión de la Inteligencia Artificial",
+    "acrostic": ["oluciones ", " ", "etworking para la ", "dopción, ", "ráctica y e", "pansión de la ", "nteligencia ", "rtificial"],
+    "tagline": "Conectando equipos, conocimiento y procesos para impulsar la IA generativa y agéntica en las organizaciones.",
     "lede": "Un espacio unificado para gobernar, compartir y escalar los activos de IA de tu organización — desde prompts y agentes hasta aplicaciones RAG, procesos y métricas de impacto.",
     "cta_explore_library": "Explorar la Biblioteca de IA",
     "cta_browse_taxonomy": "Ver la taxonomía",
@@ -1110,9 +1161,10 @@
     "module_inits_desc": "Iniciativas y propuestas: de la idea al experimento evaluado.",
     "module_ana_desc": "Tableros y métricas de uso, segmentadas por rol, equipo o unidad de negocio.",
     "module_proc_desc": "Cadenas de valor y mapas de procesos que anclan la IA a flujos reales del negocio.",
-    "inspiration_title": "Inspirado en el pensamiento de plataforma",
+    "inspiration_title": "Lo mejor de ocho mundos, en uno solo",
     "inspiration_eyebrow": "Por qué existe",
-    "inspiration_body": "Así como Fury, en Mercado Libre, le dio a miles de desarrolladores una plataforma única para desplegar y gobernar servicios a escala, SynapxIA busca darle a los creadores de IA un solo lugar para publicar, descubrir, evaluar y gobernar agentes inteligentes — para que la organización pase de experimentos dispersos a una práctica de IA medible y compartida.",
+    "inspiration_body": "¿Y si la trazabilidad de un repositorio de código, el orden de un portal de desarrollo, la energía de una comunidad y la claridad de un tablero vivieran juntos? Estudiamos plataformas de ocho frentes, desde los gestores de artefactos y los hubs de IA hasta la priorización de iniciativas y el modelado de procesos. Cada una resuelve una parte del camino. SynapxIA lo recorre de principio a fin para impulsar la IA generativa y agéntica en las organizaciones.",
+    "inspiration_cta": "Ver las plataformas estudiadas",
     "principles_title": "Principios",
     "principle_discover_title": "Descubrir",
     "principle_discover_desc": "Cada activo en un catálogo buscable con clasificación compartida.",
@@ -1128,7 +1180,7 @@
     "qs_initiatives": "Proponer una nueva iniciativa",
     "qs_analytics": "Abrir tableros de analítica",
     "qs_profile": "Configurar tu perfil",
-    "footer_note": "Construido con ❤️ por el equipo de Synapxia"
+    "footer_note": "Construido con ❤️ por el equipo de SynapxIA"
   },
   "common": {
     "active": "Activo",
@@ -1168,36 +1220,6 @@
     "capture_error": "No se pudo capturar la pantalla — aún puedes enviar el reporte sin ella.",
     "submitted": "Gracias — tu reporte fue enviado.",
     "submit_error": "No se pudo enviar el reporte."
-  },
-  "signup": {
-    "title": "Crear una cuenta",
-    "subtitle": "Regístrate para comenzar",
-    "username_label": "Usuario",
-    "username_placeholder": "Elige un nombre de usuario",
-    "email_label": "Correo",
-    "email_placeholder": "Ingresa tu correo",
-    "first_name_label": "Nombre",
-    "first_name_placeholder": "Nombre",
-    "last_name_label": "Apellido",
-    "last_name_placeholder": "Apellido",
-    "profile_label": "Rol",
-    "profile_placeholder": "Selecciona un rol",
-    "unit_label": "Unidad de negocio",
-    "unit_placeholder": "Selecciona una unidad de negocio",
-    "password_label": "Contraseña",
-    "password_placeholder": "Mínimo 8 caracteres",
-    "confirm_password_label": "Confirmar contraseña",
-    "confirm_password_placeholder": "Confirmar contraseña",
-    "terms": "Acepto los Términos y Condiciones",
-    "submit": "Crear cuenta",
-    "already_account": "¿Ya tienes una cuenta?",
-    "login_link": "Iniciar sesión",
-    "error_required": "Todos los campos son requeridos",
-    "error_invalid_email": "Por favor ingresa un correo válido",
-    "error_password_min": "La contraseña debe tener al menos 8 caracteres",
-    "error_password_mismatch": "Las contraseñas no coinciden",
-    "error_unknown": "Registro fallido. Intenta de nuevo.",
-    "success_message": "¡Cuenta creada exitosamente! Redirigiendo al inicio de sesión..."
   },
   "forms_demo": {
     "title": "Componentes de formulario",

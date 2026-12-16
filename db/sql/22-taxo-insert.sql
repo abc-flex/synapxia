@@ -16,7 +16,7 @@ INSERT INTO categories (code, name, description, parent, option, icon) VALUES
     ('AGENTS', 'Agents', 'Category for AI Agents', 'GEN_AI', '/lib/explore?code=AGENTS', 'robot'),
     ('FLOWS', 'AI Flows', 'Category for Generative AI Flows in N8n', 'GEN_AI', '/lib/explore?code=FLOWS', 'route'),
     ('SKILLS', 'Skills', 'Category for AI Skills in Generative AI tools', 'GEN_AI', '/lib/explore?code=SKILLS', 'puzzle'),
-    ('ASSISTANTS', 'Assistants aka GPTs', 'Category for AI Assistants in ChatGPT', 'GEN_AI', '/lib/explore?code=ASSISTANTS', 'chat-bubble-left-right'),
+    ('ASSISTANTS', 'Assistants', 'Category for AI Assistants', 'GEN_AI', '/lib/explore?code=ASSISTANTS', 'chat-bubble-left-right'),
     ('RAG_APPS', 'RAG Apps', 'Category for Retrieval-Augmented Generation applications', 'GEN_AI', '/lib/explore?code=RAG_APPS', 'document-magnifying-glass'),
     ('MODELS', 'Gen AI Models', 'Category for Gen AI Models', 'GEN_AI', '/lib/explore?code=MODELS', 'brain');
 

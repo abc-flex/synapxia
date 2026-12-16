@@ -1,6 +1,9 @@
 ---
 import ClientTranslations from "@/components/ClientTranslations.astro";
 import LanguageSwitcher from "@/components/core/header/LanguageSwitcher.astro";
+import Acrostic from "@/components/ui/Acrostic.astro";
+import { t } from "@/i18n";
+import { getLocale } from "@/utils/getLocale";
 import "../styles/globals.css";
 ---
 
@@ -21,7 +24,8 @@ import "../styles/globals.css";
         } catch (e) {}
       })();
     </script>
-    <title>Sign In — Synapxia</title>
+    <meta name="description" content={t(getLocale(Astro), "home_page.tagline")} />
+    <title>Sign In — SynapxIA</title>
   </head>
   <body
     class="bg-gradient-to-br from-slate-50 to-indigo-50 dark:from-gray-900 dark:to-gray-950 min-h-screen flex items-center justify-center p-4"
@@ -44,12 +48,13 @@ import "../styles/globals.css";
     <div class="w-full max-w-md bg-white dark:bg-gray-900 rounded-2xl shadow-2xl overflow-hidden">
 
       <!-- Card header -->
-      <div class="bg-gradient-to-br from-indigo-600 to-purple-700 px-8 py-10 sm:px-10 sm:py-12 text-center text-white">
+      <div class="bg-gradient-to-br from-indigo-600 to-purple-700 px-8 py-6 sm:px-10 sm:py-7 text-center text-white">
         <div class="w-16 h-16 mx-auto mb-5 bg-white/10 rounded-2xl flex items-center justify-center text-3xl font-bold select-none">
           IA
         </div>
-        <h1 class="text-2xl sm:text-3xl font-bold mb-1">Synapxia</h1>
-        <p class="text-sm text-white/75" data-i18n="login_page.welcome_back">Welcome back</p>
+        <h1 class="text-2xl sm:text-3xl font-bold mb-1">SynapxIA</h1>
+        <Acrostic class="text-xs text-white/75" />
+        <p class="mt-3 text-sm font-semibold text-white" data-i18n="home_page.tagline">Connecting teams, knowledge and processes to drive generative and agentic AI across organizations.</p>
       </div>
 
       <!-- Card body -->
@@ -190,15 +195,6 @@ import "../styles/globals.css";
           </button>
         </div>
 
-        <!-- Sign up link -->
-        <p class="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
-          <span data-i18n="login_page.no_account">Don't have an account?</span>
-          <a
-            href="/signup"
-            class="ml-1 text-indigo-600 dark:text-indigo-400 font-semibold hover:underline"
-            data-i18n="login_page.sign_up"
-          >Sign up</a>
-        </p>
       </div>
     </div>
 

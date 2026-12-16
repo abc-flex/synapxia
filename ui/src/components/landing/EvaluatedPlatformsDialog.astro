@@ -1,0 +1,90 @@
+---
+/**
+ * EvaluatedPlatformsDialog — the platforms studied before building SynapxIA,
+ * one card per service family. Opened by any `[data-open-platforms]` button.
+ */
+import { t } from "@/i18n";
+import { getLocale } from "@/utils/getLocale";
+import { evaluatedFamilies } from "@/data/evaluatedPlatforms";
+
+interface Props {
+  iconByName: Record<string, string>;
+}
+const { iconByName } = Astro.props;
+const locale = getLocale(Astro);
+const K = "evaluated_platforms";
+---
+
+<dialog
+  id="evaluated-platforms-dialog"
+  aria-labelledby="evaluated-platforms-title"
+  class="w-[min(1040px,calc(100vw-2rem))] max-w-full overflow-hidden rounded-2xl bg-white p-0 text-gray-900 shadow-xl dark:bg-gray-900 dark:text-gray-100 backdrop:bg-black/60 backdrop:backdrop-blur-sm"
+>
+  <div class="flex max-h-[85vh] flex-col">
+    <header class="flex items-start justify-between gap-4 border-b border-gray-200 px-5 py-4 sm:px-6 dark:border-gray-800">
+      <div>
+        <h2 id="evaluated-platforms-title" class="text-lg font-bold sm:text-xl" data-i18n={`${K}.title`}>{t(locale, `${K}.title`)}</h2>
+        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400" data-i18n={`${K}.subtitle`}>{t(locale, `${K}.subtitle`)}</p>
+      </div>
+      <button
+        type="button"
+        data-close-platforms
+        class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xl leading-none text-gray-500 transition hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white"
+        aria-label={t(locale, "common.close")}
+        data-i18n-aria-label="common.close"
+      ><span aria-hidden="true">×</span></button>
+    </header>
+
+    <div class="min-h-0 overflow-y-auto p-4 sm:p-6">
+      <ul class="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2">
+        {evaluatedFamilies.map((f) => (
+          <li class="flex flex-col rounded-xl border border-gray-200 p-4 dark:border-gray-800 dark:bg-white/[0.02]">
+            <div class="flex items-center gap-3">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-300 [&>svg]:h-5 [&>svg]:w-5">
+                <Fragment set:html={iconByName[f.icon] ?? ""} />
+              </span>
+              <h3 class="font-semibold leading-snug" data-i18n={`${K}.families.${f.key}.name`}>{t(locale, `${K}.families.${f.key}.name`)}</h3>
+            </div>
+            <ul class="mt-3 flex flex-wrap gap-1.5">
+              {f.platforms.map((p) => (
+                <li
+                  class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-200"
+                  data-i18n={p.i18n}
+                >{p.i18n ? t(locale, p.i18n) : p.name}</li>
+              ))}
+            </ul>
+            <dl class="mt-3 space-y-2 text-sm leading-relaxed">
+              {["reviewed", "adopted"].map((part) => (
+                <div>
+                  <dt class="text-xs font-semibold text-gray-500 dark:text-gray-400" data-i18n={`${K}.${part}`}>{t(locale, `${K}.${part}`)}</dt>
+                  <dd class="text-gray-700 dark:text-gray-200" data-i18n={`${K}.families.${f.key}.${part}`}>{t(locale, `${K}.families.${f.key}.${part}`)}</dd>
+                </div>
+              ))}
+            </dl>
+            {f.source && (
+              <p class="mt-auto pt-3 text-xs text-gray-500 dark:text-gray-400">
+                <span data-i18n={`${K}.source`}>{t(locale, `${K}.source`)}</span>{": "}
+                <a href={f.source.url} target="_blank" rel="noopener noreferrer" class="font-medium text-indigo-600 hover:underline dark:text-indigo-300">{f.source.label}</a>
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 rounded-xl bg-indigo-50 p-4 text-sm leading-relaxed text-gray-700 dark:bg-indigo-950/40 dark:text-gray-200" data-i18n={`${K}.conclusion`}>{t(locale, `${K}.conclusion`)}</p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById("evaluated-platforms-dialog") as HTMLDialogElement | null;
+  if (dialog) {
+    document.querySelectorAll("[data-open-platforms]").forEach((b) =>
+      b.addEventListener("click", () => dialog.showModal()),
+    );
+    dialog.querySelector("[data-close-platforms]")?.addEventListener("click", () => dialog.close());
+    // Backdrop click closes.
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+</script>
